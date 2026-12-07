@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SCERT Kerala Social Science (Class 5, 6 & 7 — EM & MM) Interactive Slides</title>
+  <title>SCERT Kerala Social Science (Class 5, 6 &amp; 7 — EM &amp; MM) Interactive Slides</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Malayalam:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -42,6 +42,155 @@
       flex-direction: column;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
+    }
+
+    /* Initial Class & Medium Selection Screen */
+    .selector-screen {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1.25rem;
+      min-height: 100vh;
+    }
+
+    .selector-screen.hidden {
+      display: none;
+    }
+
+    .selector-card {
+      width: 100%;
+      max-width: 720px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: clamp(1.5rem, 3.5vw, 2.5rem);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.04);
+      animation: fadeSlide 0.25s ease-out;
+    }
+
+    .selector-badge {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 0.25rem 0.75rem;
+      border-radius: 6px;
+      background: var(--accent);
+      color: #ffffff;
+      margin-bottom: 0.85rem;
+    }
+
+    .selector-title {
+      font-size: clamp(1.5rem, 2.5vw, 2rem);
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 0.35rem;
+    }
+
+    .selector-subtitle {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      margin-bottom: 1.75rem;
+    }
+
+    .selector-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .selector-label {
+      display: block;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.65rem;
+    }
+
+    .option-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 0.75rem;
+    }
+
+    .choice-card-btn {
+      font-family: var(--font-sans);
+      font-size: 1.05rem;
+      font-weight: 600;
+      padding: 1rem 1.1rem;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--text);
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.16s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .choice-card-btn span.sub {
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .choice-card-btn:hover {
+      border-color: var(--accent);
+      background: var(--surface-subtle);
+    }
+
+    .choice-card-btn.selected {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .choice-card-btn.selected span.sub {
+      color: #d4d4d8;
+    }
+
+    .selector-footer {
+      margin-top: 1.75rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .selection-summary {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .start-btn {
+      font-family: var(--font-sans);
+      font-size: 1.05rem;
+      font-weight: 700;
+      padding: 0.72rem 1.5rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: #ffffff;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .start-btn:hover {
+      background: var(--accent-hover);
+    }
+
+    /* Presentation Layout Hidden Until Selected */
+    body.in-selector .top-bar,
+    body.in-selector .header-reveal-handle,
+    body.in-selector .stage,
+    body.in-selector .bottom-nav {
+      display: none !important;
     }
 
     /* Auto-Hiding Header Bar */
@@ -106,49 +255,21 @@
     .brand-group {
       display: flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.55rem;
       flex-wrap: wrap;
     }
 
     .brand-title {
       font-weight: 700;
-      font-size: 1rem;
+      font-size: 0.98rem;
       color: var(--text);
     }
 
-    .paper-switcher {
+    .concerned-controls {
       display: flex;
       align-items: center;
-      gap: 0.3rem;
-      background: var(--surface-subtle);
-      padding: 0.22rem;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
+      gap: 0.4rem;
       flex-wrap: wrap;
-    }
-
-    .paper-tab {
-      font-family: var(--font-sans);
-      font-size: 0.85rem;
-      font-weight: 600;
-      padding: 0.35rem 0.65rem;
-      border-radius: 6px;
-      border: none;
-      background: transparent;
-      color: var(--text-secondary);
-      cursor: pointer;
-      transition: all 0.15s ease;
-      white-space: nowrap;
-    }
-
-    .paper-tab:hover {
-      color: var(--text);
-      background: rgba(255,255,255,0.65);
-    }
-
-    .paper-tab.active {
-      background: var(--accent);
-      color: #ffffff;
     }
 
     .toolbar-controls {
@@ -160,9 +281,9 @@
 
     .btn {
       font-family: var(--font-sans);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 600;
-      padding: 0.42rem 0.85rem;
+      padding: 0.42rem 0.82rem;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border-strong);
       background: var(--surface);
@@ -172,6 +293,7 @@
       display: inline-flex;
       align-items: center;
       gap: 0.35rem;
+      white-space: nowrap;
     }
 
     .btn:hover:not(:disabled) {
@@ -195,17 +317,21 @@
       border-color: var(--accent-hover);
     }
 
+    select.compact-select,
     select.slide-select {
       font-family: var(--font-sans);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 600;
-      padding: 0.42rem 0.65rem;
+      padding: 0.42rem 0.62rem;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border-strong);
       background: var(--surface);
       color: var(--text);
       cursor: pointer;
-      max-width: 250px;
+    }
+
+    select.slide-select {
+      max-width: 240px;
     }
 
     /* Main Slide Stage */
@@ -217,6 +343,21 @@
       padding: 2.2rem 1.25rem 5.5rem;
       display: flex;
       flex-direction: column;
+      transition: max-width 0.2s ease, padding 0.2s ease;
+    }
+
+    /* Fullscreen Styling */
+    body.is-fullscreen .stage {
+      max-width: 1280px;
+      padding: 1.5rem 2rem 5.2rem;
+    }
+
+    body.pseudo-fullscreen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      overflow-y: auto;
+      background: var(--bg);
     }
 
     body.overview-mode .stage {
@@ -618,7 +759,7 @@
     }
 
     @media print {
-      .top-bar, .header-reveal-handle, .bottom-nav, .ans-toggle-btn {
+      .selector-screen, .top-bar, .header-reveal-handle, .bottom-nav, .ans-toggle-btn {
         display: none !important;
       }
       .stage {
@@ -642,33 +783,84 @@
     }
   </style>
 </head>
-<body>
+<body class="in-selector">
+
+  <!-- Initial Class & Medium Selection Screen -->
+  <section class="selector-screen" id="selectorScreen" aria-label="Select Class and Medium">
+    <div class="selector-card">
+      <span class="selector-badge">Samagra Shiksha Kerala • SA-II (2025–2026)</span>
+      <h1 class="selector-title">SCERT Social Science Interactive Slides</h1>
+      <p class="selector-subtitle">Select your Class and Medium to view only the concerned paper.</p>
+
+      <div class="selector-group">
+        <span class="selector-label">1. Select Class / ക്ലാസ് തിരഞ്ഞെടുക്കുക</span>
+        <div class="option-grid" id="classOptionGrid">
+          <button class="choice-card-btn selected" data-class="5" type="button">
+            <span>Class 5</span>
+            <span class="sub">ക്ലാസ് 5 (Code: 505)</span>
+          </button>
+          <button class="choice-card-btn" data-class="6" type="button">
+            <span>Class 6</span>
+            <span class="sub">ക്ലാസ് 6 (Code: 605)</span>
+          </button>
+          <button class="choice-card-btn" data-class="7" type="button">
+            <span>Class 7</span>
+            <span class="sub">ക്ലാസ് 7 (Code: 705)</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="selector-group">
+        <span class="selector-label">2. Select Medium / മീഡിയം തിരഞ്ഞെടുക്കുക</span>
+        <div class="option-grid" id="mediumOptionGrid">
+          <button class="choice-card-btn selected" data-medium="em" type="button">
+            <span>English Medium</span>
+            <span class="sub">ഇംഗ്ലീഷ് മീഡിയം</span>
+          </button>
+          <button class="choice-card-btn" data-medium="mm" type="button">
+            <span>Malayalam Medium</span>
+            <span class="sub">മലയാളം മീഡിയം</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="selector-footer">
+        <div class="selection-summary" id="selectionSummary">Selected: Class 5 • English Medium</div>
+        <button class="start-btn" id="openPaperBtn" type="button">Open Slides →</button>
+      </div>
+    </div>
+  </section>
 
   <!-- Auto-Hiding Header Bar -->
   <header class="top-bar" id="topBar">
     <div class="brand-group">
-      <span class="brand-title">SCERT Social Science SA-II</span>
-      <nav class="paper-switcher" aria-label="Select Class and Medium">
-        <button class="paper-tab active" data-paper="5em" type="button">Class 5 EM</button>
-        <button class="paper-tab" data-paper="5mm" type="button">Class 5 MM</button>
-        <button class="paper-tab" data-paper="6em" type="button">Class 6 EM</button>
-        <button class="paper-tab" data-paper="6mm" type="button">Class 6 MM</button>
-        <button class="paper-tab" data-paper="7em" type="button">Class 7 EM</button>
-        <button class="paper-tab" data-paper="7mm" type="button">Class 7 MM</button>
-      </nav>
+      <button class="btn" id="changeSelectionBtn" type="button" title="Choose Class &amp; Medium">⇄ Change</button>
+      <span class="brand-title" id="brandTitle">Class 5 • English Medium</span>
+      <div class="concerned-controls">
+        <select class="compact-select" id="classSelect" aria-label="Select Class">
+          <option value="5">Class 5</option>
+          <option value="6">Class 6</option>
+          <option value="7">Class 7</option>
+        </select>
+        <select class="compact-select" id="mediumSelect" aria-label="Select Medium">
+          <option value="em">English Medium</option>
+          <option value="mm">Malayalam Medium</option>
+        </select>
+      </div>
     </div>
 
     <div class="toolbar-controls">
       <select class="slide-select" id="slideSelect" aria-label="Jump to Slide"></select>
       <button class="btn" id="toggleAllAnsBtn" type="button">Show All Answers</button>
       <button class="btn" id="overviewBtn" type="button">All Slides</button>
-      <button class="btn" onclick="window.print()" type="button">Print</button>
+      <button class="btn" id="fullscreenBtn" type="button" title="Toggle Fullscreen (F)">⛶ Fullscreen</button>
+      <button class="btn" id="printBtn" onclick="window.print()" type="button">Print</button>
     </div>
   </header>
 
   <button class="header-reveal-handle" id="revealHandle" type="button" title="Show Menu (H)">••• Menu</button>
 
-  <!-- Main Presentation Stage -->
+  <!-- Main Presentation Stage (Populated Only With Selected Class & Medium) -->
   <main class="stage" id="stage"></main>
 
   <!-- Bottom Navigation Footer -->
@@ -921,7 +1113,6 @@
               <rect x="4" y="4" width="812" height="852" fill="#f8fafc" stroke="#18181b" stroke-width="2.5"/>
               <rect x="6" y="420" width="808" height="434" fill="#eef6fb"/>
               <path d="M 120,420 L 235,440 L 270,560 L 310,695 L 345,745 L 415,645 L 475,550 L 585,495 L 645,455 L 645,420 Z" fill="#f8fafc"/>
-              <!-- Legend -->
               <g transform="translate(500, 18)">
                 <rect x="0" y="0" width="230" height="156" fill="#ffffff" stroke="#18181b" stroke-width="1.6"/>
                 <text x="115" y="25" text-anchor="middle" font-size="18" font-weight="700" fill="#111">INDIA</text>
@@ -938,7 +1129,6 @@
                 <text x="36" y="126" font-size="11.5" font-weight="600" fill="#111">State Boundary</text>
                 <text x="115" y="146" text-anchor="middle" font-size="10.5" fill="#52525b">MAP NOT TO SCALE</text>
               </g>
-              <!-- Compass -->
               <g transform="translate(768, 52)">
                 <circle cx="0" cy="0" r="26" fill="#fff" stroke="#18181b" stroke-width="1.4"/>
                 <polygon points="0,-22 4,-4 0,-8 -4,-4" fill="#18181b"/>
@@ -950,7 +1140,6 @@
                 <text x="33" y="4" text-anchor="middle" font-size="11" font-weight="600">E</text>
                 <text x="-33" y="4" text-anchor="middle" font-size="11" font-weight="600">W</text>
               </g>
-              <!-- Neighbours -->
               <text x="85" y="95" font-size="13" font-weight="700" fill="#3f3f46" transform="rotate(-25 85 95)">AFGHANISTAN</text>
               <text x="115" y="255" font-size="16" font-weight="700" fill="#3f3f46">PAKISTAN</text>
               <text x="455" y="235" font-size="17" font-weight="700" fill="#3f3f46">CHINA</text>
@@ -958,7 +1147,6 @@
               <text x="580" y="294" font-size="13" font-weight="700" fill="#3f3f46">BHUTAN</text>
               <text x="572" y="375" font-size="13" font-weight="700" fill="#3f3f46">BANGLADESH</text>
               <text x="718" y="445" font-size="15" font-weight="700" fill="#3f3f46">MYANMAR</text>
-              <!-- States -->
               <g stroke="#18181b" stroke-width="1.3">
                 <path class="region-interactive" onclick="setInspect('cap-5em','Ladakh (UT) • Capital: Leh')" d="M238,58 L302,42 L348,88 L335,135 L278,132 L248,108 Z" fill="#cbd5e1"/>
                 <path class="region-interactive" onclick="setInspect('cap-5em','Jammu & Kashmir (UT) • Capital: Srinagar / Jammu')" d="M222,102 L248,108 L278,132 L262,158 L224,148 Z" fill="#e2e8f0"/>
@@ -991,7 +1179,6 @@
                 <path class="region-interactive" onclick="setInspect('cap-5em','Kerala • Capital: Thiruvananthapuram • Neighbouring States: Tamil Nadu, Karnataka')" d="M254,644 L282,664 L306,744 L286,746 L262,692 Z" fill="#64748b"/>
                 <path class="region-interactive" onclick="setInspect('cap-5em','Tamil Nadu • Capital: Chennai')" d="M282,664 L388,634 L366,718 L306,744 Z" fill="#f8fafc"/>
               </g>
-              <!-- Islands -->
               <g class="region-interactive" onclick="setInspect('cap-5em','Lakshadweep (UT) • Capital: Kavaratti')" fill="#475569" stroke="#18181b" stroke-width="1">
                 <circle cx="176" cy="672" r="3"/><circle cx="184" cy="686" r="3.5"/><circle cx="172" cy="702" r="3"/><circle cx="188" cy="718" r="3.5"/><circle cx="182" cy="742" r="3"/>
               </g>
@@ -2128,7 +2315,7 @@
     </section>
 
     <!-- Slide 3: Q2 -->
-    <section class="slide" data-title="Slide 3: Question 2 (Agriculture & Silk Route)">
+    <section class="slide" data-title="Slide 3: Question 2 (Agriculture &amp; Silk Route)">
       <div class="slide-meta">
         <span class="q-badge">Question 2</span>
         <span class="page-indicator">Class 6 EM • Slide 3 / 9</span>
@@ -2267,33 +2454,22 @@
         <div class="map-scroll-box" id="box-6em">
           <svg viewBox="0 0 840 490" role="img" aria-label="World Map showing Continents and Oceans">
             <rect x="4" y="4" width="832" height="482" fill="#e2e8f0" stroke="#18181b" stroke-width="2.5"/>
-            <!-- Compass Rose -->
             <g transform="translate(46, 46)">
               <circle cx="0" cy="0" r="24" fill="#fff" stroke="#18181b" stroke-width="1.4"/>
               <polygon points="0,-20 4,-4 0,-7 -4,-4" fill="#18181b"/><polygon points="0,20 4,4 0,7 -4,4" fill="#71717a"/>
               <polygon points="20,0 4,4 7,0 4,-4" fill="#71717a"/><polygon points="-20,0 -4,4 -7,0 -4,-4" fill="#71717a"/>
               <text x="0" y="-26" text-anchor="middle" font-size="11" font-weight="700">N</text>
             </g>
-            <!-- Continents -->
             <g stroke="#18181b" stroke-width="1.4">
-              <!-- North America -->
-              <path class="region-interactive" onclick="setInspect('cap-6em','North America • Bounded by Arctic, Atlantic & Pacific Oceans')" d="M88,68 L185,54 L252,72 L242,126 L198,176 L168,214 L142,202 L114,142 L84,104 Z" fill="#94a3b8"/>
-              <!-- Greenland -->
+              <path class="region-interactive" onclick="setInspect('cap-6em','North America • Bounded by Arctic, Atlantic &amp; Pacific Oceans')" d="M88,68 L185,54 L252,72 L242,126 L198,176 L168,214 L142,202 L114,142 L84,104 Z" fill="#94a3b8"/>
               <path class="region-interactive" onclick="setInspect('cap-6em','Greenland (North America)')" d="M262,38 L314,34 L302,78 L266,74 Z" fill="#94a3b8"/>
-              <!-- South America -->
               <path class="region-interactive" onclick="setInspect('cap-6em','South America • Western border: Pacific Ocean | Eastern border: Atlantic Ocean')" d="M188,228 L244,242 L276,288 L244,368 L214,404 L198,358 L182,282 Z" fill="#64748b"/>
-              <!-- Europe -->
               <path class="region-interactive" onclick="setInspect('cap-6em','Europe • Separated from Asia by Ural Mountains')" d="M366,78 L448,66 L468,118 L434,152 L368,148 L358,112 Z" fill="#cbd5e1"/>
-              <!-- Africa -->
               <path class="region-interactive" onclick="setInspect('cap-6em','Africa • Second largest continent; home to Sahara Desert')" d="M356,162 L434,162 L468,214 L444,316 L406,334 L384,264 L344,226 Z" fill="#94a3b8"/>
-              <!-- Asia -->
               <path class="region-interactive" onclick="setInspect('cap-6em','Asia • Largest continent in the world')" d="M454,64 L668,68 L718,114 L676,188 L612,226 L544,224 L486,186 L458,136 Z" fill="#cbd5e1"/>
-              <!-- Australia -->
               <path class="region-interactive" onclick="setInspect('cap-6em','Australia • Smallest continent (Island Continent)')" d="M636,278 L724,274 L738,326 L686,346 L632,324 Z" fill="#334155"/>
-              <!-- Antarctica -->
               <path class="region-interactive" onclick="setInspect('cap-6em','Antarctica • Fifth largest continent; ice-covered landmass at South Pole')" d="M168,452 L748,448 L778,484 L142,484 Z" fill="#f1f5f9"/>
             </g>
-            <!-- Labels -->
             <g font-weight="700" text-anchor="middle" pointer-events="none">
               <text x="166" y="128" font-size="16" fill="#111">North</text><text x="166" y="147" font-size="16" fill="#111">America</text>
               <text x="226" y="302" font-size="15" fill="#ffffff">South</text><text x="226" y="320" font-size="15" fill="#ffffff">America</text>
@@ -2303,7 +2479,6 @@
               <text x="686" y="316" font-size="15" fill="#ffffff">Australia</text>
               <text x="465" y="472" font-size="16" fill="#111">Antarctica</text>
 
-              <!-- Oceans -->
               <text x="485" y="34" font-size="15" fill="#0369a1">Arctic Ocean</text>
               <text x="296" y="198" font-size="15" fill="#0369a1">Atlantic</text><text x="296" y="216" font-size="15" fill="#0369a1">Ocean</text>
               <text x="92" y="268" font-size="16" fill="#0369a1">Pacific</text><text x="92" y="287" font-size="16" fill="#0369a1">Ocean</text>
@@ -2311,7 +2486,6 @@
               <text x="542" y="276" font-size="16" fill="#0369a1">Indian</text><text x="542" y="295" font-size="16" fill="#0369a1">Ocean</text>
               <text x="465" y="418" font-size="16" fill="#0369a1">Southern Ocean</text>
             </g>
-            <!-- Legend Box (Bottom Left) -->
             <g transform="translate(14, 326)">
               <rect x="0" y="0" width="138" height="148" fill="#ffffff" stroke="#18181b" stroke-width="1.3"/>
               <rect x="10" y="10" width="14" height="10" fill="#94a3b8" stroke="#18181b"/><text x="30" y="19" font-size="11" font-weight="600">Africa</text>
@@ -2421,7 +2595,6 @@
       <div class="diagram-frame">
         <div class="diagram-toolbar"><span class="diagram-caption">Megalithic Monuments: Thoppikkallu, Kudakkallu, and Naatukallu</span></div>
         <svg viewBox="0 0 760 210" role="img" aria-label="Thoppikkallu, Kudakkallu, and Naatukallu">
-          <!-- Thoppikkallu -->
           <g transform="translate(20, 12)">
             <rect x="0" y="0" width="226" height="186" rx="8" fill="#fafafa" stroke="#18181b" stroke-width="1.6"/>
             <line x1="25" y1="145" x2="201" y2="145" stroke="#52525b" stroke-width="2"/>
@@ -2430,7 +2603,6 @@
             <path d="M54,104 Q113,58 172,104 Z" fill="#cbd5e1" stroke="#18181b" stroke-width="1.8"/>
             <text x="113" y="172" text-anchor="middle" font-size="15" font-weight="700" fill="#111">Thoppikkallu</text>
           </g>
-          <!-- Kudakkallu -->
           <g transform="translate(267, 12)">
             <rect x="0" y="0" width="226" height="186" rx="8" fill="#fafafa" stroke="#18181b" stroke-width="1.6"/>
             <line x1="25" y1="145" x2="201" y2="145" stroke="#52525b" stroke-width="2"/>
@@ -2439,7 +2611,6 @@
             <path d="M44,96 Q113,44 182,96 Z" fill="#cbd5e1" stroke="#18181b" stroke-width="1.8"/>
             <text x="113" y="172" text-anchor="middle" font-size="15" font-weight="700" fill="#111">Kudakkallu</text>
           </g>
-          <!-- Naatukallu -->
           <g transform="translate(514, 12)">
             <rect x="0" y="0" width="226" height="186" rx="8" fill="#fafafa" stroke="#18181b" stroke-width="1.6"/>
             <line x1="25" y1="145" x2="201" y2="145" stroke="#52525b" stroke-width="2"/>
@@ -2659,7 +2830,7 @@
           <span class="ans-label">ഉത്തരസൂചിക — 3(A) b):</span>
           <p><strong>അതെ, പൂർണമായും യോജിക്കുന്നു.</strong> സാങ്കേതികവിദ്യയിലുണ്ടാകുന്ന മുന്നേറ്റങ്ങൾ മനുഷ്യരുടെ ആശയവിനിമയത്തെയും ജീവിതരീതികളെയും സാംസ്കാരിക ആവിഷ്കാരങ്ങളെയും നവീകരിക്കുന്നു:</p>
           <ul>
-            <li><strong>ഇന്റർനെറ്റും ഡിജിറ്റൽ മാധ്യമങ്ങളും:</strong> സ്മാർട്ട്ഫോണുകളും സാമൂഹിക മാധ്യമങ്ങളും ലോകമെമ്പാടുമുള്ള കല, സംഗീതം, അറിവുകൾ എന്നിവ വേഗത്തിൽ പങ്കുവയ്ക്കാൻ സഹായിക്കുന്നു.</li>
+            <li><strong>ഇന്റർനെറ്റും ഡിജിറ്റൽ മാധ്യമങ്ങളും:</strong> സ്മാർട്ട്ഫോണുകളും സാമൂഹിക മാധ്യമങ്ങളും ലോകമെമ്പാടുമുള്ള കല, സംഗീതം, അറിവുകൾ എന്നിവ വേഗത്തിൽ പങ്കുവയ്ക്കാൻ സഹായി ക്കുന്നു.</li>
             <li><strong>അച്ചടിയും ദൃശ്യമാധ്യമങ്ങളും:</strong> അച്ചടിയന്ത്രം, റേഡിയോ, ടെലിവിഷൻ, സിനിമ എന്നിവയിലൂടെ സാഹിത്യവും സാംസ്കാരിക മൂല്യങ്ങളും സാധാരണക്കാരിലേക്ക് എത്തിച്ചേർന്നു.</li>
             <li><strong>ഗതാഗത സൗകര്യങ്ങൾ:</strong> ആധുനിക ഗതാഗത മാർഗങ്ങൾ വിവിധ നാടുകളിലെ ഭക്ഷണരീതികളും വസ്ത്രധാരണവും തമ്മിലുള്ള സാംസ്കാരിക വിനിമയത്തിന് വഴിയൊരുക്കി.</li>
           </ul>
@@ -3185,11 +3356,8 @@
             </defs>
             <rect x="4" y="4" width="812" height="752" fill="#f1f5f9" stroke="#18181b" stroke-width="3"/>
             <rect x="10" y="10" width="800" height="740" fill="none" stroke="#18181b" stroke-width="1"/>
-            <!-- Ocean Water -->
             <rect x="12" y="340" width="796" height="408" fill="#e2e8f0"/>
-            <!-- Title -->
             <text x="410" y="44" text-anchor="middle" font-size="22" font-weight="700" letter-spacing="1.5" fill="#111">INDIAN SUBCONTINENT</text>
-            <!-- Compass Rose -->
             <g transform="translate(68, 66)">
               <circle cx="0" cy="0" r="34" fill="#fff" stroke="#18181b" stroke-width="1.5"/>
               <polygon points="0,-30 6,-6 0,-11 -6,-6" fill="#18181b"/><polygon points="0,30 6,6 0,11 -6,6" fill="#71717a"/>
@@ -3201,7 +3369,6 @@
               <text x="43" y="4" text-anchor="middle" font-size="12" font-weight="700">E</text>
               <text x="-43" y="4" text-anchor="middle" font-size="12" font-weight="700">W</text>
             </g>
-            <!-- INDEX Box (Top Right) -->
             <g transform="translate(570, 58)">
               <rect x="0" y="0" width="215" height="202" fill="#ffffff" stroke="#18181b" stroke-width="1.8"/>
               <text x="107" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#111">INDEX</text>
@@ -3214,29 +3381,19 @@
               <rect x="14" y="155" width="28" height="15" fill="url(#dotsDark7em)" stroke="#18181b"/><text x="50" y="167" font-size="12" font-weight="600">Pakistan</text>
               <rect x="14" y="178" width="28" height="15" fill="#3f3f46" stroke="#18181b"/><text x="50" y="190" font-size="12" font-weight="600">Sri Lanka</text>
             </g>
-            <!-- Pakistan -->
             <path class="region-interactive" onclick="setInspect('cap-7em','Pakistan — Part of the Indian Subcontinent')" d="M62,272 L162,216 L248,142 L288,162 L272,226 L222,282 L182,348 L112,342 L68,312 Z" fill="url(#dotsDark7em)" stroke="#18181b" stroke-width="1.6"/>
-            <!-- India Mainland -->
             <path class="region-interactive" onclick="setInspect('cap-7em','India — Core landmass of the Indian Subcontinent')" d="M248,142 L322,118 L368,156 L354,205 L438,255 L548,266 L618,242 L685,228 L715,264 L668,318 L636,368 L612,356 L588,312 L528,318 L482,382 L412,482 L368,578 L338,592 L292,478 L244,398 L178,386 L182,348 L222,282 L272,226 Z" fill="#f8fafc" stroke="#18181b" stroke-width="1.8"/>
-            <!-- Peninsular Plateau (Hatched) -->
             <path class="region-interactive" onclick="setInspect('cap-7em','Peninsular Plateau — Ancient triangular plateau south of the Northern Plains')" d="M262,324 L375,308 L486,318 L512,356 L458,412 L392,502 L346,568 L302,462 L262,382 Z" fill="url(#hatchPlateau7em)" stroke="#18181b" stroke-width="1.6"/>
-            <!-- Nepal -->
             <path class="region-interactive" onclick="setInspect('cap-7em','Nepal — Himalayan country in the Indian Subcontinent')" d="M368,205 L498,238 L492,264 L362,234 Z" fill="#a1a1aa" stroke="#18181b" stroke-width="1.5"/>
-            <!-- Bhutan -->
             <path class="region-interactive" onclick="setInspect('cap-7em','Bhutan — Eastern Himalayan country in the Indian Subcontinent')" d="M546,246 L598,246 L598,268 L546,268 Z" fill="#52525b" stroke="#18181b" stroke-width="1.5"/>
-            <!-- Bangladesh -->
             <path class="region-interactive" onclick="setInspect('cap-7em','Bangladesh — Deltaic country in the Indian Subcontinent')" d="M526,276 L584,276 L592,334 L534,332 Z" fill="url(#dotsLight7em)" stroke="#18181b" stroke-width="1.5"/>
-            <!-- Sri Lanka -->
             <path class="region-interactive" onclick="setInspect('cap-7em','Sri Lanka — Island nation in the Indian Subcontinent')" d="M388,568 C412,566 428,596 420,628 C412,648 386,648 378,626 C374,604 378,576 388,568 Z" fill="#3f3f46" stroke="#18181b" stroke-width="1.6"/>
-            <!-- Lakshadweep (India) -->
             <g class="region-interactive" onclick="setInspect('cap-7em','Lakshadweep (India) — Coral islands in the Arabian Sea')" fill="#18181b">
               <circle cx="238" cy="528" r="3.5"/><circle cx="248" cy="544" r="4"/><circle cx="234" cy="562" r="3.5"/><circle cx="246" cy="580" r="3.5"/>
             </g>
-            <!-- Maldives -->
             <g class="region-interactive" onclick="setInspect('cap-7em','Maldives — Atoll island nation in the Indian Ocean')" fill="#3f3f46" stroke="#18181b" stroke-width="1">
               <circle cx="244" cy="624" r="4.5"/><circle cx="248" cy="642" r="4.5"/><circle cx="242" cy="660" r="4.5"/><circle cx="246" cy="678" r="4.5"/>
             </g>
-            <!-- Andaman & Nicobar Islands (India) -->
             <g class="region-interactive" onclick="setInspect('cap-7em','Andaman and Nicobar Islands (India)')" fill="#18181b">
               <ellipse cx="622" cy="462" rx="4.5" ry="18" transform="rotate(12 622 462)"/>
               <ellipse cx="616" cy="498" rx="5" ry="20" transform="rotate(10 616 498)"/>
@@ -3244,7 +3401,6 @@
               <ellipse cx="626" cy="582" rx="4" ry="13" transform="rotate(15 626 582)"/>
               <ellipse cx="634" cy="622" rx="5" ry="16" transform="rotate(15 634 622)"/>
             </g>
-            <!-- Labels -->
             <g font-weight="700" text-anchor="middle" pointer-events="none">
               <text x="165" y="268" font-size="18" fill="#ffffff">Pakistan</text>
               <text x="242" y="294" font-size="13" fill="#111" transform="rotate(-38 242 294)">THAR DESERT</text>
@@ -3300,26 +3456,20 @@
         <div class="diagram-toolbar"><span class="diagram-caption">Orographic Rainfall &amp; Rain Shadow Region</span></div>
         <svg viewBox="0 0 760 290" role="img" aria-label="Rain Shadow Region Diagram">
           <rect x="4" y="4" width="752" height="282" rx="8" fill="#f8fafc" stroke="#18181b" stroke-width="2"/>
-          <!-- Dark sky over Rain Shadow -->
           <rect x="380" y="6" width="374" height="72" fill="#3f3f46"/>
           <text x="585" y="48" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">RAIN SHADOW REGION</text>
-          <!-- Mountain -->
           <polygon points="110,275 375,78 650,275" fill="#71717a" stroke="#18181b" stroke-width="2"/>
           <polygon points="375,78 445,275 650,275" fill="#a1a1aa" stroke="#18181b" stroke-width="1.5"/>
-          <!-- Cloud on Windward Side -->
           <path d="M120,95 Q100,65 140,55 Q170,30 220,42 Q270,26 315,48 Q365,52 365,86 Q365,112 315,112 L145,112 Q115,112 120,95 Z" fill="#ffffff" stroke="#18181b" stroke-width="2"/>
           <text x="235" y="82" text-anchor="middle" font-size="14" font-weight="700" fill="#111">Moisture condenses into clouds</text>
-          <!-- Raindrops -->
           <g stroke="#0284c7" stroke-width="2" stroke-dasharray="6 5">
             <line x1="165" y1="116" x2="145" y2="215"/><line x1="195" y1="116" x2="175" y2="205"/>
             <line x1="225" y1="116" x2="205" y2="190"/><line x1="255" y1="116" x2="235" y2="175"/>
             <line x1="285" y1="116" x2="265" y2="160"/><line x1="315" y1="116" x2="295" y2="145"/>
           </g>
-          <!-- Windward Arrow -->
           <path d="M45,250 Q150,210 250,135" fill="none" stroke="#18181b" stroke-width="4.5"/>
           <polygon points="258,128 238,133 249,147" fill="#18181b"/>
           <text x="112" y="152" text-anchor="middle" font-size="15" font-weight="700" fill="#111">Windward side</text>
-          <!-- Leeward Dry Air Arrow -->
           <path d="M375,86 Q485,88 545,165 Q605,235 695,248" fill="none" stroke="#18181b" stroke-width="4.5"/>
           <polygon points="706,250 688,239 686,256" fill="#18181b"/>
         </svg>
@@ -3430,38 +3580,16 @@
         <div class="diagram-toolbar"><span class="diagram-caption">Word Web — Green Revolution</span></div>
         <svg viewBox="0 0 760 320" role="img" aria-label="Green Revolution Word Web">
           <rect x="4" y="4" width="752" height="312" rx="8" fill="#ffffff" stroke="#18181b" stroke-width="1.6"/>
-          <!-- Center Oval -->
           <ellipse cx="380" cy="165" rx="105" ry="38" fill="#f4f4f5" stroke="#18181b" stroke-width="2"/>
           <text x="380" y="171" text-anchor="middle" font-size="18" font-weight="700" fill="#111">Green Revolution</text>
-
-          <!-- Arrows & Outer Ovals -->
           <g stroke="#18181b" stroke-width="2" fill="#ffffff">
-            <!-- Top Left -->
-            <line x1="305" y1="138" x2="215" y2="88"/>
-            <polygon points="208,84 221,85 215,95" fill="#18181b"/>
-            <ellipse cx="150" cy="62" rx="102" ry="38"/>
-            <!-- Top Center -->
-            <line x1="380" y1="127" x2="380" y2="96"/>
-            <polygon points="380,88 375,99 385,99" fill="#18181b"/>
-            <ellipse cx="380" cy="52" rx="95" ry="36"/>
-            <!-- Top Right -->
-            <line x1="455" y1="138" x2="545" y2="88"/>
-            <polygon points="552,84 545,95 539,85" fill="#18181b"/>
-            <ellipse cx="610" cy="62" rx="102" ry="38"/>
-            <!-- Left -->
-            <line x1="275" y1="165" x2="225" y2="165"/>
-            <polygon points="217,165 228,160 228,170" fill="#18181b"/>
-            <ellipse cx="118" cy="165" rx="96" ry="38"/>
-            <!-- Right -->
-            <line x1="485" y1="165" x2="535" y2="165"/>
-            <polygon points="543,165 532,160 532,170" fill="#18181b"/>
-            <ellipse cx="642" cy="165" rx="98" ry="38"/>
-            <!-- Bottom -->
-            <line x1="380" y1="203" x2="380" y2="232"/>
-            <polygon points="380,240 375,229 385,229" fill="#18181b"/>
-            <ellipse cx="380" cy="276" rx="105" ry="36"/>
+            <line x1="305" y1="138" x2="215" y2="88"/><polygon points="208,84 221,85 215,95" fill="#18181b"/><ellipse cx="150" cy="62" rx="102" ry="38"/>
+            <line x1="380" y1="127" x2="380" y2="96"/><polygon points="380,88 375,99 385,99" fill="#18181b"/><ellipse cx="380" cy="52" rx="95" ry="36"/>
+            <line x1="455" y1="138" x2="545" y2="88"/><polygon points="552,84 545,95 539,85" fill="#18181b"/><ellipse cx="610" cy="62" rx="102" ry="38"/>
+            <line x1="275" y1="165" x2="225" y2="165"/><polygon points="217,165 228,160 228,170" fill="#18181b"/><ellipse cx="118" cy="165" rx="96" ry="38"/>
+            <line x1="485" y1="165" x2="535" y2="165"/><polygon points="543,165 532,160 532,170" fill="#18181b"/><ellipse cx="642" cy="165" rx="98" ry="38"/>
+            <line x1="380" y1="203" x2="380" y2="232"/><polygon points="380,240 375,229 385,229" fill="#18181b"/><ellipse cx="380" cy="276" rx="105" ry="36"/>
           </g>
-
           <g font-size="15" font-weight="600" fill="#111" text-anchor="middle">
             <text x="150" y="58">Production of</text><text x="150" y="77">food grains</text>
             <text x="380" y="48">Use of</text><text x="380" y="67">Pesticides</text>
@@ -3731,7 +3859,6 @@
             <rect x="10" y="10" width="800" height="740" fill="none" stroke="#18181b" stroke-width="1"/>
             <rect x="12" y="340" width="796" height="408" fill="#e2e8f0"/>
             <text x="410" y="44" text-anchor="middle" font-size="21" font-weight="700" fill="#111">ഇന്ത്യൻ ഉപഭൂഖണ്ഡം</text>
-            <!-- Compass Rose -->
             <g transform="translate(68, 66)">
               <circle cx="0" cy="0" r="34" fill="#fff" stroke="#18181b" stroke-width="1.5"/>
               <polygon points="0,-30 6,-6 0,-11 -6,-6" fill="#18181b"/><polygon points="0,30 6,6 0,11 -6,6" fill="#71717a"/>
@@ -3741,7 +3868,6 @@
               <text x="43" y="4" text-anchor="middle" font-size="12" font-weight="700">E</text>
               <text x="-43" y="4" text-anchor="middle" font-size="12" font-weight="700">W</text>
             </g>
-            <!-- സൂചിക Box -->
             <g transform="translate(565, 58)">
               <rect x="0" y="0" width="222" height="202" fill="#ffffff" stroke="#18181b" stroke-width="1.8"/>
               <text x="111" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#111">സൂചിക</text>
@@ -3754,7 +3880,6 @@
               <rect x="14" y="155" width="28" height="15" fill="url(#dotsDark7mm)" stroke="#18181b"/><text x="50" y="167" font-size="11.5" font-weight="600">പാകിസ്താൻ</text>
               <rect x="14" y="178" width="28" height="15" fill="#3f3f46" stroke="#18181b"/><text x="50" y="190" font-size="11.5" font-weight="600">ശ്രീലങ്ക</text>
             </g>
-            <!-- Countries & Regions -->
             <path class="region-interactive" onclick="setInspect('cap-7mm','പാകിസ്താൻ — ഇന്ത്യൻ ഉപഭൂഖണ്ഡത്തിലെ രാജ്യം')" d="M62,272 L162,216 L248,142 L288,162 L272,226 L222,282 L182,348 L112,342 L68,312 Z" fill="url(#dotsDark7mm)" stroke="#18181b" stroke-width="1.6"/>
             <path class="region-interactive" onclick="setInspect('cap-7mm','ഇന്ത്യ — ഇന്ത്യൻ ഉപഭൂഖണ്ഡത്തിലെ പ്രധാന രാജ്യം')" d="M248,142 L322,118 L368,156 L354,205 L438,255 L548,266 L618,242 L685,228 L715,264 L668,318 L636,368 L612,356 L588,312 L528,318 L482,382 L412,482 L368,578 L338,592 L292,478 L244,398 L178,386 L182,348 L222,282 L272,226 Z" fill="#f8fafc" stroke="#18181b" stroke-width="1.8"/>
             <path class="region-interactive" onclick="setInspect('cap-7mm','ഉപദ്വീപീയ പീഠഭൂമി — ഉത്തരേന്ത്യൻ സമതലത്തിന് തെക്കായി സ്ഥിതിചെയ്യുന്ന പീഠഭൂമി')" d="M262,324 L375,308 L486,318 L512,356 L458,412 L392,502 L346,568 L302,462 L262,382 Z" fill="url(#hatchPlateau7mm)" stroke="#18181b" stroke-width="1.6"/>
@@ -3775,7 +3900,6 @@
               <ellipse cx="626" cy="582" rx="4" ry="13" transform="rotate(15 626 582)"/>
               <ellipse cx="634" cy="622" rx="5" ry="16" transform="rotate(15 634 622)"/>
             </g>
-            <!-- Malayalam Labels -->
             <g font-weight="700" text-anchor="middle" pointer-events="none">
               <text x="165" y="268" font-size="16" fill="#ffffff">പാകിസ്താൻ</text>
               <text x="242" y="294" font-size="12.5" fill="#111" transform="rotate(-38 242 294)">താർ മരുഭൂമി</text>
@@ -4005,6 +4129,17 @@
   </template>
 
   <script>
+    const selectorScreen = document.getElementById('selectorScreen');
+    const classBtns = Array.from(document.querySelectorAll('#classOptionGrid .choice-card-btn'));
+    const mediumBtns = Array.from(document.querySelectorAll('#mediumOptionGrid .choice-card-btn'));
+    const selectionSummary = document.getElementById('selectionSummary');
+    const openPaperBtn = document.getElementById('openPaperBtn');
+
+    const changeSelectionBtn = document.getElementById('changeSelectionBtn');
+    const brandTitle = document.getElementById('brandTitle');
+    const classSelect = document.getElementById('classSelect');
+    const mediumSelect = document.getElementById('mediumSelect');
+
     const stage = document.getElementById('stage');
     const slideSelect = document.getElementById('slideSelect');
     const prevBtn = document.getElementById('prevBtn');
@@ -4012,10 +4147,13 @@
     const dotsRow = document.getElementById('dotsRow');
     const toggleAllAnsBtn = document.getElementById('toggleAllAnsBtn');
     const overviewBtn = document.getElementById('overviewBtn');
+    const fullscreenBtn = document.getElementById('fullscreenBtn');
+    const printBtn = document.getElementById('printBtn');
     const topBar = document.getElementById('topBar');
     const revealHandle = document.getElementById('revealHandle');
-    const paperTabs = Array.from(document.querySelectorAll('.paper-tab'));
 
+    let selectedClass = '5';
+    let selectedMedium = 'em';
     let currentPaper = '5em';
     let slides = [];
     let dots = [];
@@ -4028,14 +4166,90 @@
       return paperId.endsWith('mm');
     }
 
+    function isFullscreenActive() {
+      return Boolean(document.fullscreenElement || document.webkitFullscreenElement || document.body.classList.contains('pseudo-fullscreen'));
+    }
+
+    function updateSelectionSummary() {
+      const ml = selectedMedium === 'mm';
+      const mediumName = ml ? 'Malayalam Medium (മലയാളം മീഡിയം)' : 'English Medium';
+      selectionSummary.textContent = ml
+        ? `തിരഞ്ഞെടുത്തത്: ക്ലാസ് ${selectedClass} • മലയാളം മീഡിയം`
+        : `Selected: Class ${selectedClass} • ${mediumName}`;
+      openPaperBtn.textContent = ml ? 'സ്ലൈഡുകൾ തുറക്കുക →' : 'Open Slides →';
+    }
+
+    classBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectedClass = btn.dataset.class;
+        classBtns.forEach((b) => b.classList.toggle('selected', b === btn));
+        updateSelectionSummary();
+      });
+    });
+
+    mediumBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectedMedium = btn.dataset.medium;
+        mediumBtns.forEach((b) => b.classList.toggle('selected', b === btn));
+        updateSelectionSummary();
+      });
+    });
+
+    function openConcernedPaper() {
+      document.body.classList.remove('in-selector');
+      selectorScreen.classList.add('hidden');
+      classSelect.value = selectedClass;
+      mediumSelect.value = selectedMedium;
+      loadPaper(`${selectedClass}${selectedMedium}`);
+      showHeader(2800);
+    }
+
+    openPaperBtn.addEventListener('click', openConcernedPaper);
+
+    changeSelectionBtn.addEventListener('click', () => {
+      overviewMode = false;
+      document.body.classList.remove('overview-mode');
+      document.body.classList.add('in-selector');
+      selectorScreen.classList.remove('hidden');
+      classBtns.forEach((b) => b.classList.toggle('selected', b.dataset.class === selectedClass));
+      mediumBtns.forEach((b) => b.classList.toggle('selected', b.dataset.medium === selectedMedium));
+      updateSelectionSummary();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    classSelect.addEventListener('change', (e) => {
+      selectedClass = e.target.value;
+      loadPaper(`${selectedClass}${selectedMedium}`);
+    });
+
+    mediumSelect.addEventListener('change', (e) => {
+      selectedMedium = e.target.value;
+      loadPaper(`${selectedClass}${selectedMedium}`);
+    });
+
     function updateControlLabels() {
       const ml = isMalayalamPaper(currentPaper);
+      const fs = isFullscreenActive();
+
+      document.title = ml
+        ? `SCERT സോഷ്യൽ സയൻസ് SA-II — ക്ലാസ് ${selectedClass} (മലയാളം മീഡിയം)`
+        : `SCERT Social Science SA-II — Class ${selectedClass} (English Medium)`;
+
+      brandTitle.textContent = ml
+        ? `ക്ലാസ് ${selectedClass} • മലയാളം മീഡിയം`
+        : `Class ${selectedClass} • English Medium`;
+
+      changeSelectionBtn.textContent = ml ? '⇄ മാറ്റുക' : '⇄ Change';
       toggleAllAnsBtn.textContent = allAnswersVisible
         ? (ml ? 'എല്ലാ ഉത്തരങ്ങളും മറയ്ക്കുക' : 'Hide All Answers')
         : (ml ? 'എല്ലാ ഉത്തരങ്ങളും കാണിക്കുക' : 'Show All Answers');
       overviewBtn.textContent = overviewMode
         ? (ml ? 'സ്ലൈഡ് വ്യൂ' : 'Slide View')
         : (ml ? 'എല്ലാ സ്ലൈഡുകളും' : 'All Slides');
+      fullscreenBtn.textContent = fs
+        ? (ml ? '✕ സാധാരണ സ്ക്രീൻ' : '✕ Exit Fullscreen')
+        : (ml ? '⛶ ഫുൾ സ്ക്രീൻ' : '⛶ Fullscreen');
+      printBtn.textContent = ml ? 'പ്രിന്റ്' : 'Print';
       prevBtn.textContent = ml ? '← മുമ്പത്തേത്' : '← Previous';
       nextBtn.textContent = ml ? 'അടുത്തത് →' : 'Next →';
       revealHandle.textContent = ml ? '••• മെനു' : '••• Menu';
@@ -4044,7 +4258,6 @@
     function loadPaper(paperId) {
       currentPaper = paperId;
       allAnswersVisible = false;
-      paperTabs.forEach((tab) => tab.classList.toggle('active', tab.dataset.paper === paperId));
 
       const tpl = document.getElementById('tpl-' + paperId);
       stage.innerHTML = '';
@@ -4084,13 +4297,48 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    paperTabs.forEach((tab) => {
-      tab.addEventListener('click', () => loadPaper(tab.dataset.paper));
-    });
-
     prevBtn.addEventListener('click', () => goToSlide(currentSlide - 1));
     nextBtn.addEventListener('click', () => goToSlide(currentSlide + 1));
     slideSelect.addEventListener('change', (e) => goToSlide(Number(e.target.value)));
+
+    // Fullscreen Toggle (with fallback for restricted iframes)
+    async function toggleFullscreen() {
+      const docEl = document.documentElement;
+      const inNativeFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+
+      if (inNativeFs) {
+        try {
+          if (document.exitFullscreen) await document.exitFullscreen();
+          else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+        } catch (err) {
+          document.body.classList.remove('pseudo-fullscreen');
+        }
+      } else if (document.body.classList.contains('pseudo-fullscreen')) {
+        document.body.classList.remove('pseudo-fullscreen');
+      } else {
+        try {
+          if (docEl.requestFullscreen) {
+            await docEl.requestFullscreen();
+          } else if (docEl.webkitRequestFullscreen) {
+            docEl.webkitRequestFullscreen();
+          } else {
+            document.body.classList.add('pseudo-fullscreen');
+          }
+        } catch (err) {
+          document.body.classList.add('pseudo-fullscreen');
+        }
+      }
+      syncFullscreenUI();
+    }
+
+    function syncFullscreenUI() {
+      document.body.classList.toggle('is-fullscreen', isFullscreenActive());
+      updateControlLabels();
+    }
+
+    fullscreenBtn.addEventListener('click', toggleFullscreen);
+    document.addEventListener('fullscreenchange', syncFullscreenUI);
+    document.addEventListener('webkitfullscreenchange', syncFullscreenUI);
 
     // Individual Answer Toggle
     function toggleAnswer(btn) {
@@ -4147,6 +4395,7 @@
 
     // Auto-hide & Unhide Header Bar
     function showHeader(autoHideDelay = 2600) {
+      if (document.body.classList.contains('in-selector')) return;
       topBar.classList.remove('hidden');
       revealHandle.classList.remove('visible');
       clearTimeout(hideTimer);
@@ -4156,13 +4405,15 @@
     }
 
     function hideHeader() {
-      if (topBar.matches(':hover') || document.activeElement === slideSelect) return;
+      if (document.body.classList.contains('in-selector')) return;
+      if (topBar.matches(':hover') || document.activeElement === slideSelect || document.activeElement === classSelect || document.activeElement === mediumSelect) return;
       topBar.classList.add('hidden');
       revealHandle.classList.add('visible');
     }
 
     let lastScrollY = window.scrollY;
     window.addEventListener('scroll', () => {
+      if (document.body.classList.contains('in-selector')) return;
       const currentY = window.scrollY;
       if (currentY > lastScrollY + 12) {
         hideHeader();
@@ -4185,11 +4436,22 @@
     // Keyboard Navigation
     document.addEventListener('keydown', (e) => {
       if (e.target.tagName === 'SELECT' || e.target.tagName === 'INPUT') return;
+      if (document.body.classList.contains('in-selector')) {
+        if (e.key === 'Enter') openConcernedPaper();
+        return;
+      }
       if (e.key === 'ArrowRight' && !overviewMode) goToSlide(currentSlide + 1);
       if (e.key === 'ArrowLeft' && !overviewMode) goToSlide(currentSlide - 1);
       if (e.key.toLowerCase() === 'h') {
         if (topBar.classList.contains('hidden')) showHeader(3200);
         else hideHeader();
+      }
+      if (e.key.toLowerCase() === 'f') {
+        toggleFullscreen();
+      }
+      if (e.key === 'Escape' && document.body.classList.contains('pseudo-fullscreen')) {
+        document.body.classList.remove('pseudo-fullscreen');
+        syncFullscreenUI();
       }
     });
 
@@ -4200,7 +4462,7 @@
     }, { passive: true });
 
     document.addEventListener('touchend', (e) => {
-      if (overviewMode) return;
+      if (overviewMode || document.body.classList.contains('in-selector')) return;
       const diff = e.changedTouches[0].screenX - touchStartX;
       if (Math.abs(diff) > 55) {
         if (diff < 0) goToSlide(currentSlide + 1);
@@ -4208,9 +4470,8 @@
       }
     }, { passive: true });
 
-    // Initialize default paper
-    loadPaper('5em');
-    showHeader(2800);
+    // Initialize selection screen summary
+    updateSelectionSummary();
   </script>
 </body>
 </html>
